@@ -1,0 +1,43 @@
+# Build output
+/target
+/tools/*/target
+
+# Secrets and keys
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*
+
+# Personal test files, designs and photos
+/Claude outputs/
+/Fusion_Test/
+/Untitled*/
+*.mitcad
+*.f3d
+*.jpg
+*.jpeg
+*.heic
+/*.png
+!/screenshot.png
+
+# Reference sources: other people's projects, kept on this PC only
+/openscad-2021.01/
+/openscad-openscad-2021.01/
+/Mitcad-*/
+/*.zip
+
+# The app's own settings, which list recently opened files
+OpenSliderCAD.settings.json
+
+# Editor and system files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

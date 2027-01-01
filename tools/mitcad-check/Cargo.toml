@@ -1,0 +1,22 @@
+# Development only: loads .mitcad files with MitCad's own Rust loader.
+# It is not part of OpenSliderCAD.exe. It reads the reference source in
+# ../../Mitcad-0.98.0 and changes nothing there.
+[package]
+name = "mitcad-check"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+mitcad-model = { path = "../../Mitcad-0.98.0/core/model", features = ["testing"] }
+mitcad-model-testkit = { path = "../../Mitcad-0.98.0/core/model-testkit" }
+
+[profile.dev]
+debug = false
+# MitCad's model is one very large crate: these keep its build within about
+# 8 GB of memory.
+incremental = false
+codegen-units = 4
+opt-level = 0

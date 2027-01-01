@@ -1,0 +1,40 @@
+[package]
+name = "open-slider-cad"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Open Slider CAD: OpenSCAD-style scripts with automatic parameter sliders and .mitcad export"
+publish = false
+
+[lib]
+name = "open_slider_cad"
+path = "src/lib.rs"
+
+[[bin]]
+name = "OpenSliderCAD"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "links", "wgpu"] }
+glam = "0.30"
+manifold-rust = "0.19.10"
+miniz_oxide = { version = "0.8.9", default-features = false, features = ["with-alloc"] }
+rfd = "0.18"
+rustybuzz = "0.20.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+
+# Only so that the window can be tried on Linux during development.
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["x11"] }
+
+# Geometry in `cargo test` and `cargo run` would crawl without this.
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
